@@ -24,6 +24,9 @@ jobs:
       - name: Test the PR issue check script
         run: bun test scripts
 
+      - name: Test the pre-commit review hook
+        run: bun test ./.claude/hooks
+
       - name: Validate configs
         run: ./scripts/validate.sh
 
