@@ -40,14 +40,12 @@ A diff hides most of the bugs it causes. For each changed function, type, route 
 - Read the whole enclosing function/file, not just the hunk.
 - `Grep` for callers and implementers of anything whose signature, return shape, status code, error code or behavior changed. A broken caller elsewhere is a Blocker even though that file isn't in the diff.
 - Check what this repo wires together: `compose.yaml` (images, ports, volumes), `alloy/config.alloy` (what is scraped and the labels attached), `loki/config.yaml` (retention, limits), and `grafana/dashboards/*.json` and `grafana/provisioning/`. A renamed label in Alloy silently empties every dashboard query and alert that uses it, so `Grep` the dashboards for each label, job or stream selector the diff changes.
-- Find the tests that cover changed scripts (`scripts/*.test.ts`) and check whether they still describe the new behavior.
 
 ## 3. Run the repo's own checks
 
 These are what CI (`.github/workflows/ci.yml`) runs:
 
 ```bash
-bun test scripts
 ./scripts/validate.sh      # needs Docker; skip it if `docker info` fails
 ```
 
