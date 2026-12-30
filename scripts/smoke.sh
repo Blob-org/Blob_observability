@@ -54,6 +54,7 @@ echo "Grafana has the Loki data source and the dashboard"
 
 # The dashboard's queries must parse and run.
 jq -c '.panels[].targets[].expr' grafana/dashboards/blob-system.json | while read -r expr; do
+    # shellcheck disable=SC2016 # Grafana's variables, not the shell's.
     expr=$(jq -r . <<<"$expr" | sed 's/\$service/auth|blob|gateway|frontend/g; s/\$requestId//g; s/\$__auto/1m/g; s/\$__range/5m/g')
     curl -fsS -G localhost:3100/loki/api/v1/query_range --data-urlencode "query=$expr" \
         --data-urlencode 'since=5m' --data-urlencode 'step=60' >/dev/null \
